@@ -5,9 +5,15 @@ interface BookFormProps {
   onSubmit: (book: CreateBookDto) => Promise<void>;
 }
 
+type FieldErrors = {
+  title?: string;
+  author?: string;
+};
+
 export function BookForm({ onSubmit }: BookFormProps) {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -16,10 +22,20 @@ export function BookForm({ onSubmit }: BookFormProps) {
     const trimmedTitle = title.trim();
     const trimmedAuthor = author.trim();
 
-    if (!trimmedTitle || !trimmedAuthor) {
+    const nextErrors: FieldErrors = {};
+    if (!trimmedTitle) {
+      nextErrors.title = "Title is required.";
+    }
+    if (!trimmedAuthor) {
+      nextErrors.author = "Author is required.";
+    }
+
+    if (nextErrors.title || nextErrors.author) {
+      setErrors(nextErrors);
       return;
     }
 
+    setErrors({});
     setIsSubmitting(true);
     try {
       await onSubmit({ title: trimmedTitle, author: trimmedAuthor });
@@ -31,32 +47,44 @@ export function BookForm({ onSubmit }: BookFormProps) {
   }
 
   return (
-    <form className="book-form" onSubmit={handleSubmit}>
+    <form className="book-form" onSubmit={handleSubmit} noValidate>
       <div className="book-form__fields">
         <label className="field">
           <span className="field__label">Title</span>
           <input
-            className="field__input"
+            className={`field__input${errors.title ? " field__input--invalid" : ""}`}
             type="text"
             name="title"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="e.g. The Pragmatic Programmer"
             autoComplete="off"
+            aria-invalid={errors.title ? true : undefined}
           />
+          {errors.title ? (
+            <span className="field__error" role="alert">
+              {errors.title}
+            </span>
+          ) : null}
         </label>
 
         <label className="field">
           <span className="field__label">Author</span>
           <input
-            className="field__input"
+            className={`field__input${errors.author ? " field__input--invalid" : ""}`}
             type="text"
             name="author"
             value={author}
             onChange={(event) => setAuthor(event.target.value)}
             placeholder="e.g. Andrew Hunt"
             autoComplete="off"
+            aria-invalid={errors.author ? true : undefined}
           />
+          {errors.author ? (
+            <span className="field__error" role="alert">
+              {errors.author}
+            </span>
+          ) : null}
         </label>
       </div>
 

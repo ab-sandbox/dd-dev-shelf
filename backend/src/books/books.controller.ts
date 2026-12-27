@@ -1,6 +1,7 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import type { Book, CreateBookDto } from './book.model.js';
 import { BooksService } from './books.service.js';
+import { CreateBookPipe } from './create-book.pipe.js';
 
 @Controller('books')
 export class BooksController {
@@ -12,7 +13,7 @@ export class BooksController {
   }
 
   @Post()
-  create(@Body() body: CreateBookDto): Book {
+  create(@Body(CreateBookPipe) body: CreateBookDto): Book {
     return this.booksService.create(body.title, body.author);
   }
 }

@@ -88,6 +88,20 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.field__input--invalid {
+  border-color: var(--danger);
+}
+
+.field__input--invalid:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.field__error {
+  font-size: 13px;
+  color: var(--danger);
+}
+
 .button {
   align-self: flex-start;
   padding: 10px 20px;
