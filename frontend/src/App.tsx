@@ -136,7 +136,7 @@ function App() {
       <main className="app__main">
         <section className="panel">
           <h2 className="panel__title">Add a book</h2>
-          <BookForm onSubmit={handleAddBook} />
+          <BookForm onSubmit={handleAddBook} disabled={isLoading} />
         </section>
 
         <section className="panel">

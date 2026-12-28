@@ -5,6 +5,11 @@ interface BookFormProps {
   onSubmit: (book: CreateBookDto) => Promise<void>;
 }
 
+interface BookFormProps {
+  onSubmit: (book: CreateBookDto) => Promise<void>;
+  disabled: boolean;
+}
+
 type FieldErrors = {
   title?: string;
   author?: string;
@@ -17,7 +22,7 @@ function getErrorMessage(error: unknown): string {
   return "Something went wrong. Please try again.";
 }
 
-export function BookForm({ onSubmit }: BookFormProps) {
+export function BookForm({ onSubmit, disabled }: BookFormProps) {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -26,6 +31,10 @@ export function BookForm({ onSubmit }: BookFormProps) {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (disabled || isSubmitting) {
+      return;
+    }
 
     const trimmedTitle = title.trim();
     const trimmedAuthor = author.trim();
@@ -105,7 +114,11 @@ export function BookForm({ onSubmit }: BookFormProps) {
         </p>
       ) : null}
 
-      <button className="button" type="submit" disabled={isSubmitting}>
+      <button
+        className="button"
+        type="submit"
+        disabled={disabled || isSubmitting}
+      >
         {isSubmitting ? "Adding…" : "Add book"}
       </button>
     </form>
