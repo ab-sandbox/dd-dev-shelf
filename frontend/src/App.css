@@ -147,6 +147,34 @@
   border-radius: 10px;
 }
 
+/* Book search */
+
+.book-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.book-search__row {
+  display: flex;
+  gap: 12px;
+}
+
+.book-search__input {
+  flex: 1;
+}
+
+.book-search__clear {
+  align-self: stretch;
+}
+
+.book-search__count {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 /* Book list */
 
 .book-list {

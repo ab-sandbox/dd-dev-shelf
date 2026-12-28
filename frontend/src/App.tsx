@@ -2,8 +2,22 @@ import { useEffect, useState } from "react";
 import { createBook, fetchBooks } from "./api/books";
 import { BookForm } from "./components/BookForm";
 import { BookList } from "./components/BookList";
+import { BookSearch } from "./components/BookSearch";
 import type { Book, CreateBookDto } from "./types/book";
 import "./App.css";
+
+function filterBooks(books: Book[], query: string): Book[] {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return books;
+  }
+
+  return books.filter(
+    (book) =>
+      book.title.toLowerCase().includes(normalizedQuery) ||
+      book.author.toLowerCase().includes(normalizedQuery),
+  );
+}
 
 type LoadResult = { ok: true; books: Book[] } | { ok: false; error: string };
 
@@ -26,6 +40,7 @@ function App() {
   const [books, setBooks] = useState<Book[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     let isActive = true;
@@ -71,6 +86,8 @@ function App() {
     setBooks((current) => [...current, created]);
   }
 
+  const filteredBooks = filterBooks(books, searchQuery);
+
   function renderCatalog() {
     if (isLoading) {
       return <p className="book-list__status">Loading books…</p>;
@@ -91,7 +108,22 @@ function App() {
       );
     }
 
-    return <BookList books={books} />;
+    return (
+      <>
+        <BookSearch
+          value={searchQuery}
+          onChange={setSearchQuery}
+          onClear={() => setSearchQuery("")}
+          resultCount={filteredBooks.length}
+          totalCount={books.length}
+        />
+        {books.length > 0 && filteredBooks.length === 0 ? (
+          <p className="book-list__empty">No books match your search.</p>
+        ) : (
+          <BookList books={filteredBooks} />
+        )}
+      </>
+    );
   }
 
   return (
