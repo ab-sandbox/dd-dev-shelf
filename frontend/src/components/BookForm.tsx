@@ -10,10 +10,18 @@ type FieldErrors = {
   author?: string;
 };
 
+function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) {
+    return error.message;
+  }
+  return "Something went wrong. Please try again.";
+}
+
 export function BookForm({ onSubmit }: BookFormProps) {
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -36,11 +44,14 @@ export function BookForm({ onSubmit }: BookFormProps) {
     }
 
     setErrors({});
+    setSubmitError(null);
     setIsSubmitting(true);
     try {
       await onSubmit({ title: trimmedTitle, author: trimmedAuthor });
       setTitle("");
       setAuthor("");
+    } catch (error) {
+      setSubmitError(getErrorMessage(error));
     } finally {
       setIsSubmitting(false);
     }
@@ -87,6 +98,12 @@ export function BookForm({ onSubmit }: BookFormProps) {
           ) : null}
         </label>
       </div>
+
+      {submitError ? (
+        <p className="book-form__error" role="alert">
+          {submitError}
+        </p>
+      ) : null}
 
       <button className="button" type="submit" disabled={isSubmitting}>
         {isSubmitting ? "Adding…" : "Add book"}

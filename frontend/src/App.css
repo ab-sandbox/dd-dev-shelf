@@ -127,6 +127,26 @@
   cursor: not-allowed;
 }
 
+.button--secondary {
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+}
+
+.button--secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.book-form__error {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--danger);
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  border-radius: 10px;
+}
+
 /* Book list */
 
 .book-list {
@@ -162,6 +182,19 @@
   padding: 8px 0;
   font-size: 15px;
   color: var(--text-muted);
+}
+
+.book-list__error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.book-list__error-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--danger);
 }
 
 /* Responsive */
